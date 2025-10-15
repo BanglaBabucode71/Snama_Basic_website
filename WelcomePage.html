@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Industries dropdown</title>
+    <style>
+        /* basic centered nav + dropdown styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            /* multi-color background: conic base + soft radial accents + subtle movement */
+            background:
+                radial-gradient(circle at 10% 15%, rgba(11,77,162,0.06) 0%, transparent 18%),
+                radial-gradient(circle at 90% 85%, rgba(3,34,88,0.04) 0%, transparent 16%),
+                conic-gradient(from 210deg at 50% 40%, #e6f0ff 0deg, #dff7ff 80deg, #fff8e6 160deg, #f0f7ff 260deg, #e6f0ff 360deg);
+            background-size: 120% 120%;
+            animation: bgShift 18s linear infinite;
+        }
+
+        @keyframes bgShift {
+            0%   { background-position: 50% 50%; }
+            50%  { background-position: 45% 55%; }
+            100% { background-position: 50% 50%; }
+        }
+
+        header {
+            width: 100%;
+            display:flex;
+            justify-content:center;
+            padding: 20px 10px;
+            position: relative; /* allow absolute positioning for the auth area */
+        }
+
+        nav {
+            display: inline-block;
+            background: rgba(255,255,255,0.95);
+            border-radius: 8px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        }
+
+        .menu {
+            list-style: none;
+            margin: 0;
+            padding: 10px 20px;
+            display:flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .menu > li { position: relative; }
+        .menu a, .menu button {
+            text-decoration: none;
+            color: #0b4da2;
+            background: none;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 6px 8px;
+            border-radius: 6px;
+            transition: background .15s;
+        }
+        .menu a:hover, .menu button:hover { background: rgba(11,77,162,0.08); }
+
+        /* top-right auth/sign-up */
+        .auth {
+            position: absolute;
+            right: 20px;
+            top: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 50;
+        }
+
+        .auth button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #0b4da2;
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(11,77,162,0.14);
+            transition: transform .08s ease, box-shadow .12s ease;
+        }
+        .auth button:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(11,77,162,0.18); }
+        .auth button:active { transform: translateY(0); }
+
+        .auth svg { width: 18px; height: 18px; display:block; fill: currentColor; }
+
+        /* dropdown */
+        .dropdown {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: calc(100% + 8px);
+            min-width: 220px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 8px 28px rgba(3,34,88,0.12);
+            display: none;
+            padding: 8px;
+            z-index: 40;
+        }
+        .dropdown .item {
+            display:flex;
+            justify-content:space-between;
+            gap:8px;
+            align-items:center;
+            padding: 8px;
+            border-radius:6px;
+            cursor:pointer;
+            color:#053e82;
+        }
+        .dropdown .item:hover { background: rgba(11,77,162,0.06); }
+        .badge {
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 10px;
+            box-shadow: 0 8px 22px rgba(3,34,88,0.06);
+            color:#053e82;
+        }
+
+        /* mobile: show/hide dropdown via JS and stack auth */
+        @media (max-width:600px){
+            .menu { flex-wrap:wrap; gap:10px; }
+            .menu li:hover .dropdown { display:none; }
+            .auth {
+                position: static;
+                margin-top: 10px;
+                order: 1;
+                right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul class="menu" role="menubar" aria-label="Main menu">
+               <button onclick="location='HomeTab.html'">Home</button>
+                
+                <li>
+                    <button id="industriesBtn" aria-haspopup="true" aria-expanded="false">Industries ▾</button>
+                    <div class="dropdown" id="industriesDropdown" role="menu" aria-label="Industries">
+                        <!-- items will be injected by JS -->
+                    </div>
+                </li>
+                <li><a href="about.html">About us</a></li>
+                
+                <li><a href="Careers.html">Careers</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+                <li><a href="Blogs.html">Blogs</a></li>
+                <li><a href="Products.html">Shops</a></li>
+            </ul>
+        </nav>
+
+        <!-- Top-right icon / sign up section -->
+        <div class="auth" aria-hidden="false">
+            <button id="signupBtn" aria-label="Sign up and create an account" title="Sign up">
+                <!-- simple user-plus SVG icon -->
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg>
+                    <path d="M15 14c2.761 0 5 2.239 5 5v1h-2v-1c0-1.654-1.346-3-3-3h-8c-1.654 0-3 1.346-3 3v1H3v-1c0-2.761 2.239-5 5-5h10zM12 12a4 4 0 100-8 4 4 0 000 8zm7-3h2v2h-2v2h-2V9h2V7z"/>
+                </svg>
+                <span>Sign up</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="industryContent" aria-live="polite">
+        <h2>Welcome</h2>
+        <p>Select an industry from the Industries menu to see details or open the industry page.</p>
+    </main>
+
+    <script>
+        // list of industries and availability (true => page exists / available)
+        const industries = [
+            { name: 'Healthcare', slug: 'healthcare', available: true },
+            { name: 'Non-profit', slug: 'non-profit', available: false },
+            { name: 'Retail', slug: 'retail', available: true },
+            { name: 'Finance', slug: 'finance', available: true },
+            { name: 'Government', slug: 'government', available: false }
+        ];
+
+        const dropdown = document.getElementById('industriesDropdown');
+
+        function slugToPath(slug) {
+            return `industries/${slug}.html`;
+        }
+
+        function openIndustry(ind) {
+            // If available, navigate to the industry page (expected at /industries/{slug}.html)
+            if (ind.available) {
+                // try to navigate; if page not found user can create file at the path
+                window.location.href = slugToPath(ind.slug);
+            } else {
+                // show inline message without redirect
+                const main = document.getElementById('industryContent');
+                main.innerHTML = `
+                    <h2>${ind.name}</h2>
+                    <p>This industry page is not available yet.</p>
+                    <p><button id="notifyBtn">Notify me when available</button></p>
+                `;
+                document.getElementById('notifyBtn').addEventListener('click', () => {
+                    alert('Thanks — we will notify you when the ' + ind.name + ' page is available.');
+                });
+            }
+        }
+
+        // build dropdown items
+        industries.forEach(ind => {
+            const div = document.createElement('div');
+            div.className = 'item' + (ind.available ? '' : ' unavailable');
+            div.tabIndex = 0;
+            div.role = 'menuitem';
+            div.innerHTML = `<span>${ind.name}</span><span class="badge">${ind.available ? 'Available' : 'Coming soon'}</span>`;
+            div.addEventListener('click', () => openIndustry(ind));
+            div.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') openIndustry(ind);
+            });
+            dropdown.appendChild(div);
+        });
+
+        // mobile / keyboard toggle for dropdown button
+        const btn = document.getElementById('industriesBtn');
+        btn.addEventListener('click', () => {
+            const showing = dropdown.style.display === 'block';
+            dropdown.style.display = showing ? 'none' : 'block';
+            btn.setAttribute('aria-expanded', String(!showing));
+        });
+
+        // close dropdown when clicking outside (mobile behavior)
+        document.addEventListener('click', (e) => {
+            if (!btn.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.style.display = '';
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Sign up button behavior: navigate to register page (create register.html)
+        const signupBtn = document.getElementById('signupBtn');
+        signupBtn.addEventListener('click', () => {
+            // change to your desired register path
+            window.location.href = 'register.html';
+        });
+    </script>
+</body>
+</html>

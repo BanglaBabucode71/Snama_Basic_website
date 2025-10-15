@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Home — Our Services</title>
+    <style>
+        :root{
+            --max-width:1100px;
+            --gap:20px;
+            --radius:12px;
+            --blue-50:#e8f3ff;
+            --blue-600:#0b76ef;
+            --green-50:#e9fbef;
+            --muted:#6b7280;
+            --card-bg:#ffffff;
+            --surface:#f7f8fb;
+            --shadow:0 10px 28px rgba(12,20,30,.06);
+            --bg:#fbfcfe;
+            --accent:#ff7a00;
+            --container-pad:24px;
+        }
+
+        /* Reset & base */
+        *{box-sizing:border-box}
+        html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#111;background:var(--bg);line-height:1.45}
+        img{display:block;max-width:100%;height:auto}
+        .container{max-width:var(--max-width);margin:28px auto;padding:0 var(--container-pad)}
+
+        /* Header */
+        header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;gap:16px}
+        .brand {display:flex;flex-direction:column}
+        header h1{font-size:1.25rem;margin:0;color:#0f1724;letter-spacing:0.2px}
+        nav{display:flex;gap:12px;align-items:center}
+        nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:10px;font-size:.95rem}
+        nav a:hover{color:var(--blue-600);background:rgba(11,118,239,.06)}
+        nav a.active{color:var(--blue-600);font-weight:600;background:rgba(11,118,239,.08)}
+        .nav-btn {padding:8px 12px;border-radius:8px;font-weight:600;background:var(--blue-600);color:#fff;text-decoration:none}
+        .nav-btn.secondary{background:#fff;color:var(--blue-600);border:1px solid rgba(11,118,239,.08)}
+
+        /* Main layout */
+        main.grid{
+            display:grid;
+            gap:var(--gap);
+            grid-auto-rows:minmax(120px,auto);
+            padding:20px;
+            border-radius:14px;
+            background: var(--card-bg);
+        }
+        @media(min-width:980px){
+            main.grid{grid-template-columns:1.25fr .75fr}
+            .right-column{display:grid;gap:var(--gap);grid-auto-rows:minmax(120px,auto)}
+        }
+
+        section{padding:20px;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+
+        /* Section backgrounds */
+        .section-blue{background:linear-gradient(180deg,var(--blue-50),#d1eaff)}
+        .section-green{background:linear-gradient(180deg,var(--green-50),#d3f6dd)}
+        .section-white{background:var(--card-bg)}
+        .section-plain-white{background:#ffffff}
+        .section-black{background:var(--card-bg); color:inherit}
+
+        /* Titles & text */
+        .section-title{display:flex;flex-direction:column;gap:6px}
+        .section-title h2{margin:0;font-size:1.125rem}
+        .muted{color:var(--muted);font-size:.95rem}
+
+        /* Services grid */
+        .services{display:grid;gap:16px;margin-top:12px;align-items:start}
+        @media(min-width:760px){ .services{grid-template-columns:repeat(2,1fr)} }
+        @media(min-width:1100px){ .services{grid-template-columns:repeat(3,1fr)} }
+
+        .service-item{display:flex;flex-direction:column;gap:12px}
+        .service-visual{border-radius:10px;overflow:hidden;background:#f4f6fa;height:150px;display:flex;align-items:center;justify-content:center}
+        .service-card{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:10px;background:var(--card-bg);box-shadow:0 6px 18px rgba(15,23,42,.04)}
+        .service-card.column{flex-direction:column}
+        .service-icon{flex:0 0 56px;height:56px;border-radius:10px;display:grid;place-items:center;background:var(--surface)}
+        .service-icon img{width:36px;height:36px;object-fit:contain}
+        .service-content h3{margin:0;font-size:1rem}
+        .service-content p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+
+        /* Actions & clients */
+        .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+        .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;border:0;background:var(--blue-600);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .14s ease,box-shadow .14s ease}
+        .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,118,239,.12)}
+        .btn.secondary{background:#fff;color:var(--blue-600);border:1px solid rgba(11,118,239,.08)}
+
+        .client-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+        .client-logos{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+        .client-logos img{height:36px;border-radius:6px;background:#fff;padding:6px;box-shadow:0 3px 8px rgba(12,20,30,.04)}
+
+        /* Register form */
+        .form-row{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+        .input{padding:10px 12px;border:1px solid #e6e9ef;border-radius:8px;font-size:0.95rem}
+        .form-actions{display:flex;gap:10px;align-items:center;margin-top:8px}
+        .note{font-size:.9rem;color:var(--muted)}
+
+        /* Small helpers */
+        .lead{color:var(--muted);margin-top:6px}
+        footer{margin-top:18px;color:var(--muted);font-size:.9rem;text-align:center}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <h1>Our Services</h1>
+                <div style="color:var(--muted);font-size:.85rem">Uddin — Currently under construction</div>
+            </div>
+
+            <nav aria-label="Primary">
+                <a class="active" href="#">Home</a>
+                <a href="#trusted">Clients</a>
+                <!-- Sign up navigates to the Register section on this page -->
+                <a class="nav-btn" href="#register">Sign up</a>
+            </nav>
+        </header>
+
+        <main class="grid" role="main">
+            <!-- Left column: Overview + Services -->
+            <section class="section-blue" aria-labelledby="offerings">
+                <div class="section-title">
+                    <h2 id="offerings">What we offer</h2>
+                    <p class="lead">Reliable, modern IT & cloud services tailored for teams of any size.</p>
+                </div>
+
+                <div class="services" role="list">
+                    <!-- Cloud (unique image) -->
+                    <div class="service-item" role="listitem">
+                        <div class="service-visual" aria-hidden="true">
+                            <img alt="Cloud illustration" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='100%' height='100%' fill='%23e8f3ff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='36' fill='%230b76ef' font-family='Arial'>Cloud</text></svg>">
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon" aria-hidden="true">
+                                <img alt="" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><rect rx='8' width='100%' height='100%' fill='%23f6f8fb'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='14' fill='%230b76ef'>☁</text></svg>">
+                            </div>
+                            <div class="service-content">
+                                <h3>Cloud</h3>
+                                <p>Scalable cloud platforms, migration & cost optimization for predictable operations.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- IT Management -->
+                    <div class="service-item" role="listitem">
+                        <div class="service-card column">
+                            <div style="display:flex;gap:12px;align-items:center">
+                                <div class="service-icon" aria-hidden="true">
+                                    <img alt="" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><rect rx='8' width='100%' height='100%' fill='%23f6f8fb'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='14' fill='%230b76ef'>🛠</text></svg>">
+                                </div>
+                                <div>
+                                    <h3>IT Management</h3>
+                                </div>
+                            </div>
+                            <p class="muted">Proactive monitoring, patching and systems administration to keep systems healthy and secure.</p>
+                        </div>
+                    </div>
+
+                    <!-- Help Desk Support -->
+                    <div class="service-item" role="listitem">
+                        <div class="service-card">
+                            <div class="service-icon" aria-hidden="true">
+                                <img alt="" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><rect rx='8' width='100%' height='100%' fill='%23f6f8fb'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='14' fill='%230b76ef'>💬</text></svg>">
+                            </div>
+                            <div class="service-content">
+                                <h3>Help Desk Support</h3>
+                                <p>Fast, friendly support — phone, chat and ticketing with clear SLAs.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Test Engineer -->
+                    <div class="service-item" role="listitem">
+                        <div class="service-card">
+                            <div class="service-icon" aria-hidden="true">
+                                <img alt="" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><rect rx='8' width='100%' height='100%' fill='%23f6f8fb'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='14' fill='%230b76ef'>🔎</text></svg>">
+                            </div>
+                            <div class="service-content">
+                                <h3>Test Engineer</h3>
+                                <p>QA, automation and performance testing to ensure reliability and faster releases.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI (unique image) -->
+                    <div class="service-item" role="listitem">
+                        <div class="service-visual" aria-hidden="true">
+                            <img alt="AI illustration" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='100%' height='100%' fill='%23fff2e6'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='30' fill='%23ff7a00' font-family='Arial'>Artificial Intelligence (AI)</text></svg>">
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon" aria-hidden="true">
+                                <img alt="" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><rect rx='8' width='100%' height='100%' fill='%23f6f8fb'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='14' fill='%230b76ef'>🤖</text></svg>">
+                            </div>
+                            <div class="service-content">
+                                <h3>Artificial Intelligence (AI)</h3>
+                                <p>AI-driven automation and insights to accelerate product and operations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right column: stacked panels -->
+            <div class="right-column">
+                <!-- Green: Managed services CTA -->
+                <section class="section-green" aria-labelledby="managed">
+                    <h3 id="managed">Managed Services</h3>
+                    <p class="muted">From 24/7 monitoring to SLA-backed support — we manage ops so you can focus on growth.</p>
+                    <div class="actions" role="group" aria-label="Managed actions">
+                        <a class="btn" href="#">Get started</a>
+                        <a class="btn secondary" href="#">Request a demo</a>
+                    </div>
+                </section>
+
+                <!-- Plain white: Trusted by / client CTA -->
+                <section class="section-plain-white" aria-labelledby="trusted">
+                    <h3 id="trusted">Trusted by</h3>
+                    <p class="muted">Companies of all sizes rely on our engineering and support teams.</p>
+
+                    <div class="client-row">
+                        <div class="client-logos" role="list">
+                            <img alt="Client A" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='36'><rect rx='6' width='100%' height='100%' fill='%23ffffff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='12' fill='%230b76ef'>Client A</text></svg>">
+                            <img alt="Client B" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='36'><rect rx='6' width='100%' height='100%' fill='%23ffffff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='12' fill='%230b76ef'>Client B</text></svg>">
+                            <img alt="Client C" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='36'><rect rx='6' width='100%' height='100%' fill='%23ffffff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='12' fill='%230b76ef'>Client C</text></svg>">
+                        </div>
+
+                        <div style="margin-left:auto;display:flex;gap:10px">
+                            <a class="btn" href="#">Contact Sales</a>
+                            <a class="btn secondary" href="#">Our Work</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- White: Why choose us -->
+                <section class="section-white" aria-labelledby="why">
+                    <h3 id="why">Why choose us</h3>
+                    <p class="muted">Experienced engineers, transparent pricing, and a partnership mindset — not vendor lock-in.</p>
+                </section>
+
+                <!-- Former "black" section now uses white card background -->
+                <section class="section-black" aria-labelledby="security">
+                    <h3 id="security">Security & Compliance</h3>
+                    <p>We follow industry best practices and help you meet compliance requirements for peace of mind.</p>
+                </section>
+
+                <!-- Register section - target for Sign up -->
+                <section id="register" class="section-plain-white" aria-labelledby="register-heading">
+                    <h3 id="register-heading">Register to sign in</h3>
+                    <p class="muted">Create an account to access dashboards, support and downloads.</p>
+
+                    <form class="form-row" action="signin.html" method="get" aria-label="Register form">
+                        <input class="input" name="name" type="text" placeholder="Full name" required>
+                        <input class="input" name="email" type="email" placeholder="Email address" required>
+                        <input class="input" name="password" type="password" placeholder="Password" required>
+                        <div class="form-actions">
+                            <!-- Submitting navigates to signin.html (adjust action as needed) -->
+                            <button class="btn" type="submit">Register & Sign in</button>
+                            <a class="btn secondary" href="#trusted">Maybe later</a>
+                        </div>
+                        <div class="note">Already have an account? <a href="signin.html">Sign in</a></div>
+                    </form>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            © 2025 — Your Company. All rights reserved.
+        </footer>
+    </div>
+</body>
+</html>
